@@ -67,6 +67,8 @@ function seoFix(html, key) {
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);
   const p = url.pathname;
+  // 임시 주소(ublack.pages.dev)로 들어오면 대표 도메인으로 영구 이동 (검색 중복 방지)
+  if (url.hostname === 'ublack.pages.dev') return Response.redirect('https://ublack.kr' + p + url.search, 301);
   if (url.hostname === 'www.' + SEO_APEX) return Response.redirect('https://' + SEO_APEX + p + url.search, 301);
   if (/^\/(naver|google)[0-9a-f]+\.html$/.test(p)) {
     const r = await ctx.env.ASSETS.fetch(new URL(p.replace(/\.html$/, ''), url));
